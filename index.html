@@ -529,7 +529,7 @@ const App = { mode: null, unsub: [], timers: [], undo: null, sound: true, music:
 try { App.music = localStorage.getItem('ascend_music') === '1'; } catch (e) {}
 const roomPath = (sub) => `rooms/${App.code}` + (sub ? '/' + sub : '');
 const DEFAULT_KS = [5, 7, 9, 11, 13, 15, 17];
-function defaultSettings() { return { rounds: 5, ks: DEFAULT_KS.slice(0, 5), see: 2, min: 4, low: 70, range: 'N', weight: true, showNum: false }; }
+function defaultSettings() { return { rounds: 5, ks: DEFAULT_KS.slice(0, 5), see: 2, low: 70, range: 'N', weight: true, showNum: false }; }
 // 라운드별 나열 인원: 라운드 수만큼 채우고 2~20으로 자름
 function fixKs(ks, rounds) {
   ks = arr(ks).map(x => +x || 5);
@@ -617,7 +617,7 @@ function SLIDES() {
     { h: '점수 · <em>이어진 만큼</em> 1점씩', ln: ['바로 다음 친구가 <b>더 크면 +1점</b> — 이어진 칸마다 1점', runsDemo([3, 8, 12, 17, 20], '5명 완벽! → 4점 (n명이면 n−1점)'), runsDemo([3, 8, 17, 12, 20], '3명이 이어지고(2점) + 2명이 이어지고(1점)'), runsDemo([3, 12, 8, 20, 17], '실수가 많을수록 줄이 끊겨요'), runsDemo([20, 17, 12, 8, 3], '거꾸로 세우면 0점!')] },
     { h: `게임은 <em>${st.rounds}라운드</em>`, pic: st.weight ? null : logoSVG(), ln: [`줄 세울 인원: <b>${ks.join(' → ')}명</b>`, ...(st.weight ? ['라운드 점수에 <b>라운드 번호를 곱해서</b> 총점에 더해요', `<div class="wtbl">${ks.map((k, i) => `<span><small>${i + 1}라운드 만점</small>${k - 1}점 × ${i + 1}<b>= ${(k - 1) * (i + 1)}</b></span>`).join('')}</div>`] : [`완벽하면 <b>${ks.map(k => k - 1).join(' → ')}점</b>`]), '총점이 <b>가장 높은 사람이 우승</b>', `<small>${st.weight ? '앞 라운드도 중요하지만 뒤로 갈수록 훨씬 커요. 역전 가능!' : '뒤 라운드일수록 점수가 커요. 역전 가능!'}</small>`] },
     { h: '라운드마다 <em>1등</em>과 <em>꼴등</em>', ln: ['🥇 <b>1등</b>: 아무나 1명(나도 OK)의 숫자를 <b>몰래 확인</b>', '🐢 <b>꼴등</b>: 원하는 친구 1명과 <b>내 숫자를 몰래 맞바꾸기</b> <small>— 바꿨는지, 누구와 바꿨는지 아무도 몰라요(상대도!)</small>', '🤫 <b>누가 1등·꼴등인지는 본인 휴대폰에만</b> 알려 줘요 (칠판에도 안 나와요)', '같은 점수면? <b>여기서도 오름차순!</b>', '<div class="tie"><div><b>🥇 최고점 동점</b> → 숫자가 <em>가장 작은</em> 사람이 1등</div><div><b>🐢 최저점 동점</b> → 숫자가 <em>가장 큰</em> 사람이 꼴등</div></div>', '<small>마지막 라운드는 특권 없음 · 최종 동점도 숫자가 작은 사람이 앞</small>'] },
-    { h: '한 라운드의 <em>흐름</em>', ln: ['<div class="flow"><span>① 칠판에 명단</span><i>›</i><span>② 단서 모으기 ⏱' + st.min + '분</span><i>›</i><span>③ 휴대폰으로 제출</span><i>›</i><span>④ 정답 순서 공개</span><i>›</i><span>⑤ 1등·꼴등 특권</span></div>', '시간이 끝나면 지금까지 누른 순서로 채점돼요', '내 점수는 칠판 연출이 끝난 뒤 휴대폰에 떠요'] },
+    { h: '한 라운드의 <em>흐름</em>', ln: ['<div class="flow"><span>① 칠판에 명단</span><i>›</i><span>② 단서 모으기</span><i>›</i><span>③ 휴대폰으로 제출</span><i>›</i><span>④ 정답 순서 공개</span><i>›</i><span>⑤ 1등·꼴등 특권</span></div>', '시간이 끝나면 지금까지 누른 순서로 채점돼요', '내 점수는 칠판 연출이 끝난 뒤 휴대폰에 떠요'] },
     { h: '단서 모으기', pic: tile(2, 14), ln: [`📱 라운드마다 내 휴대폰에 <b>친구 ${st.see}명의 숫자</b>가 공개돼요`, '👆 <b>꾹 누르고 있을 때만</b> 보여요', '🗣️ 나머지는 <b>친구들과 대화</b>로 알아내요 — <b>거짓말</b>일 수도 있어요!', '🚫 <b>휴대폰 화면 보여 주기는 금지</b>'] },
     { h: '✏️ <em>메모</em>가 실력!', ln: ['라운드가 끝나면 <b>휴대폰 정보는 사라져요</b>', '알게 된 숫자·누가 한 말을 <b>메모지에</b> 적어 두세요', `📋 정답 공개 때 나오는 <b>순서</b>도 힌트! ${st.showNum ? '' : '<small>(숫자는 비밀, 순서만 공개)</small>'}`, '🏅 칠판의 누적 순위는 <b>상위 절반</b>만 보여요 · 내 순위는 휴대폰에서', '🤫 꼴등이 <b>몰래</b> 숫자를 바꿨을 수도 있어요 — 정보가 안 맞으면 의심!', '<small>준비됐나요? 오름차순 대작전, 시작!</small>'] }
   ];
@@ -663,7 +663,7 @@ function setupRoundUpdates(r, nums) {
     up[`secret/${id}/seen/r${r}`] = seen;
     if (P(id).bot) up[`act/${id}/r${r}`] = { seq: botSeq(id, list, nums, seen), done: true, at: now + (8 + Math.random() * Math.min(150, st.min * 40)) * 1000 };
   }
-  up['meta/phase'] = 'play'; up['meta/round'] = r; up['meta/startedAt'] = now; up['meta/endsAt'] = now + st.min * 60000;
+  up['meta/phase'] = 'play'; up['meta/round'] = r; up['meta/startedAt'] = now;
   return up;
 }
 function startGameUpdates() {
@@ -1279,7 +1279,6 @@ function settingsPanel() {
       <div class="ks"><span>라운드별 줄 세울 인원</span><div class="ks-grid">${st.ks.map((k, i) => `<div class="kc"><small>${i + 1}R</small><button data-a="setk" data-i="${i}" data-v="1">▲</button><b>${k}</b><button data-a="setk" data-i="${i}" data-v="-1">▼</button></div>`).join('')}</div>
         ${ks.some((k, i) => k !== st.ks[i]) ? `<small class="set-note">지금 입장한 ${n}명보다 많으면 ${n}명으로 줄어들어요.</small>` : ''}</div>
       ${row('휴대폰에 보이는 친구 수', 'see', st.see + '명')}
-      ${row('라운드 제한 시간', 'min', st.min + '분')}
       ${row('하위권 우대', 'low', st.low + '%', '미션 명단 중 누적 하위 절반에서 뽑는 비율')}
       ${tg('정답 공개 때', 'showNum', st.showNum, '숫자까지 공개', '순서만 공개')}
       ${tg('라운드 가산', 'weight', st.weight, '점수 × 라운드 번호', '그대로 더하기')}
@@ -1342,8 +1341,7 @@ function setupHTML() {
         <h3>③ 그 밖의 설정</h3>
         <div class="su-grid">
           ${row('휴대폰에 보이는 친구', 'see', st.see + '명')}
-          ${row('라운드 제한 시간', 'min', st.min + '분')}
-          ${row('하위권 우대', 'low', st.low + '%', '명단을 누적 하위 절반에서 뽑는 비율')}
+              ${row('하위권 우대', 'low', st.low + '%', '명단을 누적 하위 절반에서 뽑는 비율')}
           ${tg('라운드 가산', 'weight', st.weight, '점수 × 라운드 번호', '그대로 더하기')}
           ${tg('숫자 범위', 'range', st.range === 'N', `1~인원수 (1~${n})`, '1~99 중 무작위')}
           ${tg('정답 공개 때', 'showNum', st.showNum, '숫자까지 공개', '순서만 공개')}
@@ -1381,9 +1379,7 @@ function lobbyHTML() {
 }
 function boardHTML(r, dense) {
   const ids = sortedIds(); const any = S.pub && S.pub.r && S.pub.r.r1 && S.pub.r.r1.scores;
-  if (!any || r < 1) return `<h3>📏 점수 계산</h3>
-    <div class="howto"><p>제출한 순서에서 <b>바로 다음 친구가 더 크면 +1</b></p>${chainHTML([3, 8, 12, 17, 20])}${chainHTML([3, 8, 17, 12, 20])}
-    <p class="muted">n명을 완벽하게 세우면 n−1점</p>${ST().weight ? '<p>✖️ 라운드 점수 × <b>라운드 번호</b>가 총점에!</p>' : ''}<p>🥇 1등: 최고점 중 <b>숫자가 작은</b> 사람 → 아무나 1명 숫자 확인</p><p>🐢 꼴등: 최저점 중 <b>숫자가 큰</b> 사람 → 원하는 친구와 내 숫자 <b>몰래</b> 교환</p></div>`;
+  if (!any || r < 1) return '';
   const R = RR(r); const sc = R.scores || {};
   const hide = S.meta.phase === 'reveal' && S.meta.round === r && DB.now() < (R.revealAt || 0) + (R.dur || 0);
   const mul = R.mul || 1; const val = id => tot(id) - (hide ? (sc[id] || 0) * mul : 0);
@@ -1393,10 +1389,9 @@ function boardHTML(r, dense) {
   // 게임 중에는 상위 절반만 공개(같은 점수는 함께), 이번 라운드 점수(+)는 숨김 → 라운드 1등을 짐작할 수 없게
   const end = dense === 'end'; const half = Math.ceil(ids.length / 2);
   const show = end ? rows.slice(0, 14) : rows.filter(x => x.rk <= half).slice(0, 18);
-  return `<h3>🏅 누적 순위 <small class="muted" style="font-size:16px">${end ? (rows.length > 14 ? '상위 14명' : '') : `상위 절반 (${ids.length}명 중 ${half}위까지)`}</small></h3>
+  return `<h3>🏅 누적 순위</h3>
     <div class="board ${end || show.length > 10 ? 'dense' : ''} ${show.length > 12 ? 'xdense' : ''} ${show.length > 14 ? 'xxdense' : ''}">${show.map(x => `<div class="brow ${x.rk === 1 ? 'top1' : ''}"><span class="r">${x.rk}</span><span class="n">${esc(realNm(x.id))}</span>
-      <span class="d"></span><span class="t">${val(x.id)}</span></div>`).join('')}</div>
-    ${end ? '' : '<p class="board-note">나머지 순위는 각자 휴대폰에서 확인해요</p>'}`;
+      <span class="d"></span><span class="t">${val(x.id)}</span></div>`).join('')}</div>`;
 }
 function swapHistHTML() { return ''; } // 휴대폰·칠판 모두 이번 라운드 정보만 (지난 기록은 학생이 종이에 메모)
 function cardsCls(k) { return k > 11 ? 'small' : k > 7 ? 'mid' : ''; }
@@ -1417,16 +1412,15 @@ function privStageHTML(r) {
       <div class="pwho anon"><div class="pt">${tile(role === 'top' ? 3 : 7, '?')}</div><div><div class="pn">누구일까요?</div><div class="pw">본인 휴대폰에만 알려 줘요</div></div></div>
       <div class="ppow">${role === 'top' ? '🔍 아무나 1명의 숫자를 몰래 확인' : '🔄 원하는 친구 1명과 내 숫자를 몰래 맞바꾸기'}</div>${status}</div>`;
   };
-  return `<div class="mis-h">특권 시간 <small class="muted" style="font-family:var(--fb);font-size:22px">1등·꼴등은 휴대폰을 보세요 · 모두 고개를 들고 기다려요</small></div>
-    <div class="pcards">${card('top')}${card('bot')}</div>
-    <div class="memo-hint">✏️ 지금 알게 된 것을 메모하세요 — 다음 라운드 휴대폰에는 남지 않아요</div>`;
+  return `<div class="mis-h">특권 시간</div>
+    <div class="pcards">${card('top')}${card('bot')}</div>`;
 }
 function gameHTML() {
   const m = S.meta, r = m.round || 0, st = ST(), ph = m.phase; const R = RR(r); const list = arr(R.list); const N = sortedIds().length;
   const done = sortedIds().filter(id => actOf(id, r).done && (!P(id).bot || (actOf(id, r).at || 0) <= DB.now()));
   const head = `<header class="T-head">${HEAD_TITLE}
       ${ph !== 'end' ? `<span class="T-rd">${r} / ${st.rounds} 라운드</span>` : ''}<span class="T-ph">${PHN[ph] || ''}</span><span class="grow"></span>
-      ${ph === 'play' ? `<span class="T-cnt">제출 <b>${done.length}</b> / ${N}</span><span class="T-tm tm" data-end="${m.endsAt}">${fmt(m.endsAt - DB.now())}</span>` : ''}</header>`;
+      ${ph === 'play' ? `<span class="T-cnt">제출 <b>${done.length}</b> / ${N}</span>` : ''}</header>`;
   let stage = '';
   const now = DB.now();
   if (ph === 'play') {
@@ -1439,9 +1433,9 @@ function gameHTML() {
       <div class="unsub">${un.length && un.length <= 12 ? `아직 제출 안 함: <b>${un.map(esc).join(', ')}</b>` : un.length ? `아직 제출 안 함 <b>${un.length}명</b>` : '모두 제출했어요! ▶ 정답 공개'}</div>`;
   } else if (ph === 'reveal') {
     const order = arr(R.order); const nums = R.nums || null; const t0 = R.revealAt || now; const fin = now > t0 + (R.dur || 0);
-        stage = `<div class="mis-h">정답 순서 <em>${order.length}명</em> ${nums ? '' : '<small class="muted" style="font-family:var(--fb);font-size:22px">(숫자는 비밀, 순서만 공개 · 메모하세요 ✏️)</small>'}</div>
+        stage = `<div class="mis-h">정답 순서 <em>${order.length}명</em> </div>
       <div class="cards stairs ${cardsCls(order.length)}" style="margin-top:8px">${order.map((id, i) => pc(id, nums ? nums[id] : '?', { cls: 'pop', rk: i + 1, step: stairH(i, order.length), si: i, style: `animation-delay:${t0 + i * 520 - now}ms` })).join('')}</div>
-      ${fin ? `<div class="winbar pop"><div class="wb"><div class="tx">🥇 1등과 🐢 꼴등은 <b>본인 휴대폰에만</b> 알려 줘요 🤫<small>누가 1등·꼴등인지는 아무도 몰라요 · 정답 순서를 메모하세요 ✏️</small></div></div></div>` : '<div style="height:130px"></div>'}`;
+      `;
   } else if (ph === 'swap') {
     stage = privStageHTML(r);
   } else if (ph === 'end') {
@@ -1461,7 +1455,6 @@ function gameHTML() {
   const ctrl = `<footer class="T-ctrl">
       <button data-a="slides">📖 규칙</button>
       ${canUndo ? '<button data-a="undo">↩ 이전 단계</button>' : ''}
-      ${ph === 'play' ? '<button data-a="addtime">⏱ +1분</button>' : ''}
       ${cur && !P(cur).bot ? `<button data-a="privskip">⏭ ${roleOf(r, cur) === 'top' ? '1등' : '꼴등'} 특권 건너뛰기</button>` : ''}
       <span class="grow"></span>
       <button data-a="sound">${App.sound ? '🔔' : '🔕'}</button>
@@ -1482,10 +1475,6 @@ function tickTimers() {
   if (App.mode === 'teacher' && S.meta && S.meta.phase === 'play') {
     const r = S.meta.round; const c = sortedIds().filter(id => actOf(id, r).done && (actOf(id, r).at || 0) <= now).length;
     if (App.lastDone !== c) { App.lastDone = c; rerender(); }
-  }
-  // 학생: 시간이 끝나는 순간 한 번 다시 그려 제출을 잠금
-  if (App.mode === 'student' && S.meta && S.meta.phase === 'play') {
-    const over = now > S.meta.endsAt; if (App.wasOver !== over) { App.wasOver = over; rerender(); }
   }
 }
 
@@ -1534,7 +1523,7 @@ function renderStudent(slow) {
   if (!S.players || !S.players[App.pid]) { $('#app').innerHTML = `<div class="E"><section class="E-card"><h2>방에서 나왔어요</h2><p class="muted">선생님이 명단에서 지웠거나 방이 새로 만들어졌어요.</p><button class="btn" data-a="home">처음으로</button></section></div>`; return; }
   const r = m.round || 0, st = ST(); const me = P(App.pid);
   const top = `<div class="S-top"><span class="rd">${m.phase === 'lobby' ? '대기실' : m.phase === 'end' ? '최종 결과' : `${r} / ${st.rounds}R`}</span>
-    ${m.phase === 'play' ? `<span class="pill tm" data-end="${m.endsAt}">${fmt(m.endsAt - DB.now())}</span>` : ''}<span class="grow"></span>
+    ${m.phase === 'play' ? `` : ''}<span class="grow"></span>
     ${m.phase !== 'lobby' ? `<span class="pill">⭐ ${tot(App.pid)}점</span>` : ''}<span class="me">${esc(me.name)}</span></div>`;
   let body = '';
   if (m.phase === 'lobby') body = `<section class="s-card" style="text-align:center"><div class="lob-me">${tile(seedOf(App.pid), '?')}</div>
@@ -1559,12 +1548,12 @@ function seenHTML(r) {
 const myPeek = r => ((((S.secret || {})[App.pid]) || {}).peek || {})['r' + r] || null;
 function playView(r) {
   const m = S.meta; const R = RR(r); const list = arr(R.list); const A = myAct(r); const seq = arr(A.seq).filter(x => list.includes(x));
-  const done = !!A.done; const over = DB.now() > m.endsAt; const lock = done || over;
+  const done = !!A.done; const over = false; const lock = done;
   const inList = list.includes(App.pid);
   const slots = list.map((_, i) => seq[i] ? `<button class="slot" data-a="unseq" data-id="${seq[i]}" ${lock ? 'disabled style="opacity:1"' : ''}><i>${i + 1}</i>${esc(nmS(seq[i]))}</button>` : `<span class="slot empty"><i>${i + 1}</i></span>`).join('<span class="arrow">›</span>');
   const mission = done
     ? `<div class="done-box">✅ 제출 완료! 정답 공개를 기다려요.</div><div class="slots">${slots}</div>`
-    : `${over ? '<div class="warn-box">⏰ 시간이 끝났어요. 지금까지 누른 순서로 채점돼요.</div>' : ''}
+    : `
        <p class="mission-tip">숫자가 <b>작은 사람부터</b> 차례로 누르세요.${inList ? ' <b style="color:var(--coral)">나도 줄에 있어요! 내 숫자는 추리해서 넣어요.</b>' : ''}</p>
        <div class="chips">${list.map(id => `<button class="chip ${id === App.pid ? 'me' : ''} ${seq.includes(id) ? 'used' : ''}" data-a="seq" data-id="${id}" ${lock || seq.includes(id) ? 'disabled' : ''}>${esc(nmS(id))}</button>`).join('')}</div>
        <div class="slots">${slots}</div><div class="ends"><span>◀ 작은 수</span><span>큰 수 ▶</span></div>
@@ -1701,7 +1690,6 @@ async function onAction(a, el) {
       return DB.update(roomPath('meta/settings'), { ks });
     }
     if (a === 'next') return goNext();
-    if (a === 'addtime') { if (S.meta.phase !== 'play') return; return DB.update(roomPath('meta'), { endsAt: Math.max(S.meta.endsAt, DB.now()) + 60000 }); }
     if (a === 'reqok') return DB.update(roomPath('req/' + id), { ok: el.dataset.v });
     if (a === 'reqno') return DB.update(roomPath('req/' + id), { no: true });
     if (a === 'undo') return undoStep();
@@ -1713,8 +1701,8 @@ async function onAction(a, el) {
     const m = S.meta; if (!m) return; const r = m.round;
     if (a === 'hist') { App.histOpen = !App.histOpen; return rerender(); }
     if (m.phase === 'play') {
-      const A = myAct(r); const list = arr(RR(r).list); const over = DB.now() > m.endsAt;
-      if (A.done || over) return;
+      const A = myAct(r); const list = arr(RR(r).list);
+      if (A.done) return;
       const seq = arr(A.seq).filter(x => list.includes(x));
       const W = o => DB.update(roomPath(`act/${App.pid}/r${r}`), Object.assign({ at: DB.now() }, o));
       if (a === 'seq') { if (seq.includes(id) || !list.includes(id)) return; return W({ seq: [...seq, id] }); }
