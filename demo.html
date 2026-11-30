@@ -1670,7 +1670,12 @@ async function onAction(a, el) {
       const o = { [k]: v }; if (k === 'rounds') o.ks = fixKs(st.ks, v);
       return DB.update(roomPath('meta/settings'), o);
     }
-    if (a === 'setk') { if (S.meta.phase !== 'lobby') return; const n = Object.keys(S.players || {}).length; const cap = Math.max(2, Math.min(20, n || 20)); const ks = st.ks.map(k => Math.min(cap, k)); const i = +el.dataset.i; ks[i] = Math.max(2, Math.min(cap, ks[i] + +el.dataset.v)); return DB.update(roomPath('meta/settings'), { ks }); }
+    if (a === 'setk') {
+      if (S.meta.phase !== 'lobby') return; const n = Object.keys(S.players || {}).length;
+      const cap = App.setup ? Math.max(2, Math.min(20, n)) : 20;   // 저장 값은 건드리지 않고, 시작 화면에서만 참가 인원까지로 제한
+      const ks = st.ks.slice(); const i = +el.dataset.i; const cur = Math.min(cap, ks[i]);
+      ks[i] = Math.max(2, Math.min(cap, cur + +el.dataset.v)); return DB.update(roomPath('meta/settings'), { ks });
+    }
     if (a === 'privskip') { const r = S.meta.round, cur = privTurn(r); if (!cur || S.meta.phase !== 'swap') return; if (!App.demo && !(await ask(`${roleOf(r, cur) === 'top' ? '1등' : '꼴등'}의 특권을 건너뛸까요?\n(아직 고르지 않았어요)`))) return; pushUndo(); return DB.update(roomPath(), privApplyUpdates(r, cur, { type: 'skip' })); }
     if (a === 'tog') { if (S.meta.phase !== 'lobby') return; const k = el.dataset.k; return DB.update(roomPath('meta/settings'), { [k]: k === 'range' ? (st.range === 'N' ? '99' : 'N') : !st[k] }); }
     if (a === 'start') {
@@ -1682,7 +1687,7 @@ async function onAction(a, el) {
     if (a === 'setupgo') return startFromSetup();
     if (a === 'setround') { if (S.meta.phase !== 'lobby') return; const v = Math.max(2, Math.min(7, +el.dataset.v)); return DB.update(roomPath('meta/settings'), { rounds: v, ks: fixKs(st.ks, v) }); }
     if (a === 'kpreset') {
-      if (S.meta.phase !== 'lobby') return; const n = Object.keys(S.players || {}).length; const cap = Math.max(2, Math.min(20, n));
+      if (S.meta.phase !== 'lobby') return; const cap = App.setup ? Math.max(2, Math.min(20, Object.keys(S.players || {}).length)) : 20;
       const ks = el.dataset.v === 'same' ? st.ks.map(() => Math.max(2, Math.min(cap, st.ks[0]))) : st.ks.map((_, i) => Math.max(2, Math.min(cap, 5 + 2 * i)));
       return DB.update(roomPath('meta/settings'), { ks });
     }
